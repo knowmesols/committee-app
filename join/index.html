@@ -16,17 +16,35 @@
 <body>
 <main>
   <h1>You are invited to a committee</h1>
-  <p>Open this link on the phone where the Committee app is installed.</p>
+  <p><b>Step 1.</b> Install the Committee app (Android):</p>
+  <a class="btn" style="background:#1B8A5A" href="https://github.com/knowmesols/committee-app/releases/latest/download/app-release.apk">Download the app</a>
+  <p id="auto" style="display:none;background:#E8F5EE;border-radius:10px;padding:10px"><b>The download has started.</b> When it finishes, open the downloaded file, allow the install, then come back to this page and tap Step 2.</p>
+  <p><b>Step 2.</b> Open this invite in the app:</p>
   <a class="btn" id="open" href="#">Open in the Committee app</a>
   <p>If the button does nothing, open the app, tap <b>I have an invite</b> and paste this code:</p>
   <code id="code"></code>
 </main>
 <script>
+  var APK = 'https://github.com/knowmesols/committee-app/releases/latest/download/app-release.apk';
   var t = new URLSearchParams(location.search).get('token') || '';
   var link = 'io.committee.app://app/join?token=' + encodeURIComponent(t);
   document.getElementById('open').href = link;
   document.getElementById('code').textContent = t || '(no code in this link)';
-  if (t) setTimeout(function () { location.href = link; }, 400);
+  var left = false;
+  document.addEventListener('visibilitychange', function () { if (document.hidden) left = true; });
+  window.addEventListener('pagehide', function () { left = true; });
+  if (t) {
+    // 1) try to open the app. 2) if this page is still showing after 2 s, the app is not installed: start the download.
+    location.href = link;
+    setTimeout(function () {
+      if (left || document.hidden) return;
+      document.getElementById('auto').style.display = 'block';
+      var f = document.createElement('iframe');
+      f.style.display = 'none';
+      f.src = APK;
+      document.body.appendChild(f);
+    }, 2000);
+  }
 </script>
 </body>
 </html>
