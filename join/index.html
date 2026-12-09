@@ -26,6 +26,7 @@
 </main>
 <script>
   var APK = 'https://github.com/knowmesols/committee-app/releases/latest/download/app-release.apk';
+  var WEB_APP = '…'
   var t = new URLSearchParams(location.search).get('token') || '';
   var link = 'io.committee.app://app/join?token=' + encodeURIComponent(t);
   document.getElementById('open').href = link;
